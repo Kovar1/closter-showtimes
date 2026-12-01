@@ -400,6 +400,9 @@ def build_timeline(rows, titles, runtimes, seats, now_local, private=(), forecas
             predicted = forecasts.get(r["showtime_key"])
             if predicted is not None and capacity and r["showtime_key"] not in private:
                 fill, tooltip = forecast_fill(predicted, pct, capacity, titles.get(r["movie_id"], ""), nice_time(r["starts_at"]))
+            corner = ""
+            if predicted is not None and r["showtime_key"] not in private:
+                corner = '<div class="pred">%d</div>' % predicted
             out.append(
                 '<div class="%s" style="%s top: %dpx; height: %dpx;" title="%s">'
                 '<div class="ads" style="height: %dpx;"></div>'
@@ -411,7 +414,7 @@ def build_timeline(rows, titles, runtimes, seats, now_local, private=(), forecas
                 % (" ".join(classes), column_style(i), top, box_height,
                    html.escape(tooltip),
                    AD_MINUTES * PIXELS_PER_MINUTE,
-                   fill,
+                   fill + corner,
                    CREDITS_MINUTES * PIXELS_PER_MINUTE,
                    nice_time(r["starts_at"]), html.escape(titles.get(r["movie_id"], r["movie_id"])),
                    status, out_time, ends))
@@ -881,6 +884,10 @@ def build_page(now_utc, tz):
         traceback.print_exc()
         forecasts, accuracy = {}, "<p>Forecast not available.</p>"
     timeline = build_timeline(timeline_rows, titles, runtimes, seats, now_local, private, forecasts)
+    today_heading = "Today: about %d tickets sold across all shows" % today_total
+    predicted_today = [forecasts[r["showtime_key"]] for r in today_rows if r["showtime_key"] in forecasts]
+    if predicted_today:
+        today_heading += ", %d predicted" % sum(predicted_today)
     distribution = build_share_flow(showtimes, movies, today, seats, show_sold=True)
     seat_distribution = build_share_flow(showtimes, movies, today, seats, absolute=True)
 
@@ -915,6 +922,8 @@ th { background: #eee; }
 .show .label { position: relative; padding: 16px 3px 2px 3px; line-height: 1.25; font-size: 11px; }
 .show .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .show .count { font-size: 14px; font-weight: bold; }
+.show .pred { position: absolute; top: 1px; left: 3px; z-index: 2; font-size: 11px; font-weight: bold;
+              line-height: 12px; padding: 0 3px; background: #f7e78c; border: 1px solid #b8a43a; border-radius: 2px; }
 .show.empty { border: 1px dashed #888; }
 .show.soldout { border: 3px solid #1a2f6b; }
 .show.soldout .fill { background: #5b7bd0; }
@@ -958,6 +967,7 @@ th { background: #eee; }
 <span class="swatch" style="background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.22) 0 3px, #fff 3px 6px);"></span> ~%d min credits<br>
 Box height = ads + runtime. "Out" = credits start, when people leave. Red gap = under 15 minutes to turn the room over.
 Predictions are made once at 6 AM (or when a show is first posted) and never change, so the colors show how they did.
+<span class="swatch" style="width: auto; height: auto; padding: 0 3px; background: #f7e78c; border-color: #b8a43a; font-weight: bold; font-size: 11px; line-height: 12px;">9</span> top-left number = predicted tickets.
 </div>
 %s
 </div>
@@ -966,7 +976,7 @@ Predictions are made once at 6 AM (or when a show is first posted) and never cha
 %s
 <h2>Forecast accuracy</h2>
 %s
-<h2>Today: about %d tickets sold across all shows</h2>
+<h2>%s</h2>
 %s
 <h2>Next 7 days: shows with sales</h2>
 %s
@@ -981,7 +991,7 @@ Predictions are made once at 6 AM (or when a show is first posted) and never cha
 %s
 </body></html>
 """ % (html.escape(nice_day(today)), AD_MINUTES, CREDITS_MINUTES, timeline,
-       "\n".join(health), accuracy, today_total, today_table, week_table, upcoming_table,
+       "\n".join(health), accuracy, html.escape(today_heading), today_table, week_table, upcoming_table,
        seat_distribution, distribution)
 
     os.makedirs(DOCS_DIR, exist_ok=True)

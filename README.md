@@ -54,7 +54,7 @@ Collecting data since September 2026. Analysis comes once there are a few months
 
     predicted final = tickets already sold + predicted late buyers
 
-Late buyers are modeled on a log scale as a sum of small effects: an overall level that follows recent weeks, day of week x start time, film type, film type x week of its run, the film's own strength so far, and holidays / school days off (a day off counts as a Saturday for daytime shows). Each effect is shrunk toward zero until it has enough shows behind it. Sold-out shows count as "at least this many". Predictions are capped at the room's seats.
+Late buyers are modeled on a log scale as a sum of small effects: an overall level that follows recent weeks, day of week x start time, film type, film type x week of its run, the film's own strength so far, tickets already sold for the film's other shows that day, and holidays / school days off (a day off counts as a Saturday for daytime shows). Each effect is shrunk toward zero until it has enough shows behind it. Sold-out shows count as "at least this many". Predictions are capped at the room's seats.
 
 Replaying Oct 15 - Nov 29, 2026 (`python model.py 2026-10-15 2026-11-29`), average miss in tickets:
 
@@ -62,7 +62,7 @@ Replaying Oct 15 - Nov 29, 2026 (`python model.py 2026-10-15 2026-11-29`), avera
 |---|---|---|
 | weekday + time-band average | 8.1 | 88 |
 | sold by 6 AM + that weekday's usual late buyers | 5.1 | 45 |
-| this model | 4.2 | 35 |
+| this model | 4.1 | 30 |
 
 What it can't know yet: there are only a few months of data, so it has no idea how December or summer differ from fall. A slowly updating overall level stands in for seasonality until there is a full year (then set `USE_MONTH_EFFECT = True` in `model.py`). The calendar file covers Closter Public Schools only; the Northern Valley Regional HS calendar still needs adding.
 

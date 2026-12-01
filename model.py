@@ -24,6 +24,7 @@ The late buyers ("pickup") are modeled on a log scale, log(1 + pickup), as a sum
     film           the film's own strength so far, shrunk toward 0 until it has played
                    enough shows (8 shows = halfway)
     calendar       holiday / school day off / half day / break
+    film_day       tickets already sold for the film's other shows that day (one fitted slope)
 Every effect is shrunk toward 0 by its sample size (ridge-style), and the effects are
 fit by backfitting: estimate one at a time from what the others leave over, repeat.
 Sold-out shows only tell us "at least this many"; while fitting, their target is
@@ -44,12 +45,13 @@ import json
 import math
 import os
 
-MODEL_VERSION = "pickup-backfit-1"
+MODEL_VERSION = "pickup-backfit-2"
 FORECAST_HOUR = 6                  # local hour of the daily freeze
 LEVEL_HALF_LIFE_DAYS = 21          # how fast the overall level follows recent days
 SHRINK = {"slot": 4.0, "group": 8.0, "group_week": 8.0, "film": 8.0, "calendar": 4.0, "month": 30.0}
 FIT_ROUNDS = 12
 USE_MONTH_EFFECT = False           # switch on once a full year of data exists
+SLOPE_SHRINK = 20.0                # ridge penalty on each numeric input's slope
 SPECIALTY_STUDIOS = {"A24", "Searchlight", "Sony Pictures Classics", "Black Bear Pictures",
                      "GKIDS", "Magnet Releasing", "Neon", "Focus Features", "Bleecker Street", "IFC Films"}
 DAY_OFF_KINDS = {"school_off", "winter_break", "spring_break"}
@@ -171,6 +173,16 @@ def load_shows(data_dir, tz, private_keys):
             "group": film_group(movie, first_day[r["movie_id"]]),
             "week": min(4, (start.date() - datetime.date.fromisoformat(first_day[r["movie_id"]])).days // 7 + 1),
         })
+
+    # Numeric input "film_day": tickets already sold for the film's OTHER shows that day, at this
+    # show's forecast time. A busy evening show says the afternoon one will be busy too.
+    by_film_day = {}
+    for s in shows:
+        by_film_day.setdefault((s["movie_id"], s["day"]), []).append(s)
+    for s in shows:
+        when = forecast_time(s, tz)
+        others = sum(sold_at(o, when) for o in by_film_day[(s["movie_id"], s["day"])] if o is not s)
+        s["covars"] = {"film_day": math.log1p(others) - 1.5}   # centered near a typical day
     return shows
 
 
@@ -220,15 +232,19 @@ def fit(training, calendar, tz, today):
         pickup = max(0, s["final"] - sold)
         age = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(s["day"])).days
         rows.append({"y": math.log1p(pickup), "censored": s["sold_out"], "sold": sold, "seats": s["seats"],
-                     "keys": features(s, calendar), "weight": 0.5 ** (age / LEVEL_HALF_LIFE_DAYS)})
+                     "keys": features(s, calendar), "weight": 0.5 ** (age / LEVEL_HALF_LIFE_DAYS),
+                     "covars": s.get("covars", {})})
     effects = {t: {} for t in terms}
+    covar_names = sorted(set(c for r in rows for c in r["covars"]))
+    slopes = {c: 0.0 for c in covar_names}
     level = 0.0
     film_counts = {}
     for r in rows:
         film_counts[r["keys"]["film"]] = film_counts.get(r["keys"]["film"], 0) + 1
 
     def predicted(r, skip=None):
-        return level + sum(effects[t].get(r["keys"][t], 0.0) for t in terms if t != skip)
+        total = level + sum(effects[t].get(r["keys"][t], 0.0) for t in terms if t != skip)
+        return total + sum(slopes[c] * r["covars"].get(c, 0.0) for c in covar_names if c != skip)
 
     for _ in range(FIT_ROUNDS):
         # Sold-out shows: "at least this many", so use the model's guess when it is higher.
@@ -245,19 +261,25 @@ def fit(training, calendar, tz, today):
                 sums[k] = sums.get(k, 0.0) + r["target"] - predicted(r, skip=t)
                 counts[k] = counts.get(k, 0) + 1
             effects[t] = {k: sums[k] / (counts[k] + SHRINK[t]) for k in sums}
+        for c in covar_names:
+            xy = sum(r["covars"].get(c, 0.0) * (r["target"] - predicted(r, skip=c)) for r in rows)
+            xx = sum(r["covars"].get(c, 0.0) ** 2 for r in rows)
+            slopes[c] = xy / (xx + SLOPE_SHRINK)
 
     # Smearing: averaging on a log scale predicts a typical show, which runs low for busy days
     # once summed. Multiply back by the average of exp(miss) on shows that didn't sell out.
     misses = [math.exp(r["y"] - predicted(r)) for r in rows if not r["censored"]]
     smear = sum(misses) / len(misses) if misses else 1.0
     return {"model_version": MODEL_VERSION, "trained_on": today, "training_shows": len(rows),
-            "level": level, "effects": effects, "film_shows": film_counts, "terms": terms, "smear": smear}
+            "level": level, "effects": effects, "film_shows": film_counts, "terms": terms, "smear": smear,
+            "slopes": slopes}
 
 
 def predict(params, show, calendar, sold):
     """Predicted final tickets for one show, given tickets sold so far."""
     keys = features(show, calendar)
     log_pickup = params["level"] + sum(params["effects"][t].get(keys[t], 0.0) for t in params["terms"])
+    log_pickup += sum(slope * show.get("covars", {}).get(c, 0.0) for c, slope in params.get("slopes", {}).items())
     pickup = math.exp(log_pickup) * params.get("smear", 1.0) - 1
     return min(show["seats"], sold + max(0.0, pickup))
 

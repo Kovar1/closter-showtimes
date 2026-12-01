@@ -21,9 +21,21 @@ Average miss in tickets. Rerun with `python model.py 2026-10-15 2026-11-29`.
 |---|---|---|---|---|---|---|
 | (a) weekday + time-band average | 8.09 | 88.3 | 10.38 | 5.31 | 139.4 | 45.3 |
 | (b) sold by 6 AM + weekday late buyers | 5.05 | 44.8 | 6.85 | 2.85 | 74.0 | 20.3 |
-| (c) model | 4.21 | 34.8 | 5.40 | 2.75 | 61.6 | 12.2 |
+| (c) model | 4.11 | 30.3 | 5.20 | 2.78 | 52.7 | 11.5 |
 
 The first version of (c) lost to (b) on Fri-Sun day totals (80.0 vs 74.0) because predicting on a log scale gives a typical show, which runs low once a busy day's shows are summed. A standard smearing correction fixed it; the table above includes it.
+
+## Round 2: page tweaks and accuracy work
+
+- Each forecast box shows its predicted tickets in the top-left corner (same 11px bold as the time). Today's heading adds "N predicted".
+- Error breakdown: big current films (Cat in the Hat, Hunger Games, Hexed, Focker-In-Law) caused 52% of all error and were under-predicted by 3-4 tickets per show; brand-new films only 5%.
+- Outside data tried (one-off, nothing shipped): national daily box office (The Numbers, 71 days of top-10 charts) and Wikipedia daily page views for every film. Backtest, model per show / per day:
+  - current model 4.21 / 34.8
+  - + national box office 4.17 / 33.4
+  - + Wikipedia views 4.21 / 35.1 (no help)
+  - + film's other shows sold by 6 AM (our own data) 4.11 / 30.3  <- shipped
+  - + that + national box office 4.10 / 29.6
+- Shipped only the same-day film signal (model_version pickup-backfit-2). The box-office sites don't allow automated scraping, and the extra gain was ~2%, so it isn't wired in; the experiment files are in the session scratchpad.
 
 ## Checked
 
