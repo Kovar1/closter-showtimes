@@ -1,0 +1,39 @@
+# Ticket forecast: work log
+
+Everything below is local to the `ticket-forecast` branch. Nothing has been pushed; `main` and the live site are untouched.
+
+## Done (all undoable)
+
+| What | Where | Undo |
+|---|---|---|
+| New branch | `ticket-forecast` | `git switch main` then `git branch -D ticket-forecast` |
+| Model, daily refit/freeze/score, backtest | `model.py` (new file) | delete the file |
+| School calendar, Closter Public Schools 2026-27 (BOE approved 2/26/26), read from the district's scanned PDF | `data/calendar.csv` (new file) | delete the file |
+| Recorder hooks: `import model`; a `forecast` step in `main()` wrapped like movies/weather; `forecasts` argument on `build_timeline()`; new `forecast_fill()`, `run_forecast()`, `build_accuracy()`; legend, CSS and "Forecast accuracy" section in `build_page()` | `recorder.py` | `git checkout main -- recorder.py` |
+| README: Forecast rows in the data table and a Forecast section | `README.md` | `git checkout main -- README.md` |
+| Local commit on the branch (noreply author) | branch only | `git reset --hard main` while on the branch |
+
+## Backtest (Oct 15 - Nov 29, 2026; 716 public shows, 46 days)
+
+Average miss in tickets. Rerun with `python model.py 2026-10-15 2026-11-29`.
+
+| method | per show | per day | per show Fri-Sun | per show Mon-Thu | per day Fri-Sun | per day Mon-Thu |
+|---|---|---|---|---|---|---|
+| (a) weekday + time-band average | 8.09 | 88.3 | 10.38 | 5.31 | 139.4 | 45.3 |
+| (b) sold by 6 AM + weekday late buyers | 5.05 | 44.8 | 6.85 | 2.85 | 74.0 | 20.3 |
+| (c) model | 4.21 | 34.8 | 5.40 | 2.75 | 61.6 | 12.2 |
+
+The first version of (c) lost to (b) on Fri-Sun day totals (80.0 vs 74.0) because predicting on a log scale gives a typical show, which runs low once a busy day's shows are summed. A standard smearing correction fixed it; the table above includes it.
+
+## Checked
+
+- Daily refit + freeze takes ~0.2 s; a run with nothing to do takes ~0.07 s (job limit is 10 minutes).
+- Rendered the page from a copy of the data with simulated 6:15 AM runs for every day in November (copy lives in the session scratchpad, not the repo). Screenshot shown in chat.
+- `python -c "import recorder"` works; the forecast step is wrapped in try/except like the movies and weather steps, and the page falls back to plain blue fills if the forecast can't be read.
+
+## Not done / needs you
+
+- **Push** (irreversible, goes live): not done. Needs your OK after you've seen the table and screenshot.
+- **Northern Valley Regional HS calendar**: the district's 2026-27 PDF returns HTTP 403 to every automated fetch, so no NVRHS dates were added. Download it and share the file, and it can be added.
+- **Seat counts**: as specified, tickets use `data/screens.csv` seats (102/53/53/20/21). The ticket study found the API's % is measured against seats for sale (about 100/51/52/18/20), so ticket counts run up to ~11% high in Screen 4. Left as is to match the existing page.
+- **First live day**: after a push, the first forecasts appear on the first run after 6 AM; the accuracy section fills in from the next day on. No past days are backfilled.

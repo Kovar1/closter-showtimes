@@ -27,6 +27,11 @@ The workflow then commits the new data and the rebuilt page back to the repo.
 | `data/screens.csv` | auditorium, with seat counts taken from the booking seat map |
 | `data/weather/YYYY-MM.csv` | hourly weather reading |
 | `data/polls/YYYY-MM.csv` | recorder run (success or error) |
+| `data/forecasts/YYYY-MM.csv` | Forecast: one frozen ticket forecast per public show (made at 6 AM, or when first posted), with its inputs |
+| `data/forecasts/latest.json` | today's frozen forecasts, read by the viewer page |
+| `data/forecasts/scores.csv` | finished show: predicted vs. actual tickets, and the baseline's miss |
+| `data/model/params.json` | the fitted forecast model, refit every morning |
+| `data/calendar.csv` | holiday or school day off (Closter Public Schools 2026-27; sources in its header) |
 
 Times ending in `_utc` are UTC. `starts_at` is the theater's local time, exactly as the API gives it.
 
@@ -42,6 +47,24 @@ These feed three practical uses: staffing forecasts, concession prep, and spotti
 ## Status
 
 Collecting data since September 2026. Analysis comes once there are a few months of history; the theater manager has approved presenting the results to Landmark corporate.
+
+## Forecast
+
+`model.py` predicts each show's final ticket count once a day. On the first run after 6 AM Eastern it refits on every finished public show, then freezes a forecast for each of today's shows. A frozen forecast never changes, so the viewer can show honestly how it did: green = predicted and sold, yellow = predicted but not sold (yet), blue = sold beyond the prediction.
+
+    predicted final = tickets already sold + predicted late buyers
+
+Late buyers are modeled on a log scale as a sum of small effects: an overall level that follows recent weeks, day of week x start time, film type, film type x week of its run, the film's own strength so far, and holidays / school days off (a day off counts as a Saturday for daytime shows). Each effect is shrunk toward zero until it has enough shows behind it. Sold-out shows count as "at least this many". Predictions are capped at the room's seats.
+
+Replaying Oct 15 - Nov 29, 2026 (`python model.py 2026-10-15 2026-11-29`), average miss in tickets:
+
+| method | per show | per day |
+|---|---|---|
+| weekday + time-band average | 8.1 | 88 |
+| sold by 6 AM + that weekday's usual late buyers | 5.1 | 45 |
+| this model | 4.2 | 35 |
+
+What it can't know yet: there are only a few months of data, so it has no idea how December or summer differ from fall. A slowly updating overall level stands in for seasonality until there is a full year (then set `USE_MONTH_EFFECT = True` in `model.py`). The calendar file covers Closter Public Schools only; the Northern Valley Regional HS calendar still needs adding.
 
 ## Design choices
 

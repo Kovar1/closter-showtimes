@@ -1,0 +1,48 @@
+# Holidays and school days off near Landmark Closter Plaza, Sep 2026 - Jun 2027.
+# kind: federal_holiday | school_off | school_half_day | winter_break | spring_break
+# Sources:
+#   Closter Public Schools 2026-2027 calendar, BOE approved 2/26/26 (scanned PDF, read by eye):
+#     https://wsos-cdn.s3.us-west-2.amazonaws.com/uploads/sites/269/2026-2027-Calendar.pdf
+#     linked from https://www.closterschools.org/calendar
+#   Federal holidays: U.S. OPM federal holiday schedule (fixed rules; listed only where Closter schools were open,
+#     otherwise the school row covers the day).
+#   Northern Valley Regional HS (Demarest) 2026-27 calendar: NOT INCLUDED YET. The district's PDF
+#     (files-backend.assets.thrillshare.com ... NVRHS-2026-27-Calendar---BOE-Approved.pdf) returned HTTP 403
+#     to every automated fetch, so its dates were not added rather than guessed.
+# Lines starting with # are comments; recorder/model skip them.
+date,kind,name
+2026-09-07,school_off,Labor Day
+2026-09-21,school_off,Yom Kippur
+2026-10-12,school_half_day,Columbus Day (Closter open; early dismissal HES 12:40 / TMS 12:20)
+2026-11-05,school_off,NJ Teachers' Convention
+2026-11-06,school_off,NJ Teachers' Convention
+2026-11-11,federal_holiday,Veterans Day (Closter schools open)
+2026-11-25,school_half_day,Early dismissal before Thanksgiving
+2026-11-26,school_off,Thanksgiving
+2026-11-27,school_off,Thanksgiving break
+2026-12-01,school_half_day,Early dismissal (conferences)
+2026-12-23,school_half_day,Early dismissal before holiday recess
+2026-12-24,winter_break,Holiday recess
+2026-12-25,winter_break,Christmas / holiday recess
+2026-12-28,winter_break,Holiday recess
+2026-12-29,winter_break,Holiday recess
+2026-12-30,winter_break,Holiday recess
+2026-12-31,winter_break,Holiday recess
+2027-01-01,school_off,New Year's Day
+2027-01-18,school_off,Martin Luther King Jr. Day
+2027-02-15,school_off,Presidents' Day
+2027-02-16,winter_break,February recess
+2027-02-17,winter_break,February recess
+2027-02-18,winter_break,February recess
+2027-02-19,winter_break,February recess
+2027-03-02,school_half_day,Early dismissal (conferences)
+2027-03-26,school_off,Good Friday
+2027-04-12,spring_break,Spring recess
+2027-04-13,spring_break,Spring recess
+2027-04-14,spring_break,Spring recess
+2027-04-15,spring_break,Spring recess
+2027-04-16,spring_break,Spring recess
+2027-05-31,school_off,Memorial Day
+2027-06-16,school_half_day,Early dismissal
+2027-06-17,school_half_day,Early dismissal
+2027-06-18,school_half_day,Last day of school (early dismissal)

@@ -11,7 +11,8 @@ Each run:
   4. Saves details for any movie it hasn't seen before to data/movies.csv.
   5. Once an hour, appends current weather to data/weather/YYYY-MM.csv.
   6. Appends one row to data/polls/YYYY-MM.csv saying whether this run worked.
-  7. Rewrites docs/index.html, the viewer page.
+  7. Once a day after 6 AM, refits the ticket forecast and freezes today's forecasts (model.py).
+  8. Rewrites docs/index.html, the viewer page.
 
 All *_utc columns are UTC. starts_at is the theater's local time (Eastern),
 exactly as Landmark's API gives it.
@@ -28,6 +29,8 @@ import traceback
 import zoneinfo
 
 import requests
+
+import model
 
 THEATER_ID = "G01AA"  # Landmark Closter Plaza
 THEATER_TZ = "America/New_York"
@@ -295,13 +298,17 @@ DEFAULT_RUNTIME = 120     # used when a movie's runtime is unknown
 HEADER_PX = 34            # room for screen names above the chart
 
 
-def build_timeline(rows, titles, runtimes, seats, now_local, private=()):
+def build_timeline(rows, titles, runtimes, seats, now_local, private=(), forecasts=None):
     """
     One column per screen. Each show is a box: top = start time,
     height = ads + runtime. The shaded part of the box grows left to right
     with the percent of seats sold. Showtime keys in `private` are drawn as
     gray PRIVATE boxes (the room is in use, but it isn't box office).
+    `forecasts` (showtime_key -> frozen predicted final tickets) splits the shading:
+    green = predicted and sold, yellow = predicted but not sold (yet), blue = sold beyond
+    the prediction. Shows without a forecast keep the plain blue fill.
     """
+    forecasts = forecasts or {}
     if not rows:
         return "<p>No shows today.</p>"
 
@@ -388,18 +395,23 @@ def build_timeline(rows, titles, runtimes, seats, now_local, private=()):
             if s["guessed"]:
                 ends += "?"
                 out_time += "?"
+            tooltip = "%s, %s, %d%% sold" % (titles.get(r["movie_id"], ""), nice_time(r["starts_at"]), pct)
+            fill = '<div class="fill" style="top: %dpx; width: %d%%;"></div>' % (AD_MINUTES * PIXELS_PER_MINUTE, pct)
+            predicted = forecasts.get(r["showtime_key"])
+            if predicted is not None and capacity and r["showtime_key"] not in private:
+                fill, tooltip = forecast_fill(predicted, pct, capacity, titles.get(r["movie_id"], ""), nice_time(r["starts_at"]))
             out.append(
                 '<div class="%s" style="%s top: %dpx; height: %dpx;" title="%s">'
                 '<div class="ads" style="height: %dpx;"></div>'
-                '<div class="fill" style="top: %dpx; width: %d%%;"></div>'
+                '%s'
                 '<div class="credits" style="height: %dpx;"></div>'
                 '<div class="label"><b>%s</b><div class="title">%s</div><span class="count">%s</span><br>'
                 '<small>out ~%s, ends %s</small></div>'
                 '</div>'
                 % (" ".join(classes), column_style(i), top, box_height,
-                   html.escape("%s, %s, %d%% sold" % (titles.get(r["movie_id"], ""), nice_time(r["starts_at"]), pct)),
+                   html.escape(tooltip),
                    AD_MINUTES * PIXELS_PER_MINUTE,
-                   AD_MINUTES * PIXELS_PER_MINUTE, pct,
+                   fill,
                    CREDITS_MINUTES * PIXELS_PER_MINUTE,
                    nice_time(r["starts_at"]), html.escape(titles.get(r["movie_id"], r["movie_id"])),
                    status, out_time, ends))
@@ -423,6 +435,29 @@ def build_timeline(rows, titles, runtimes, seats, now_local, private=()):
 
     out.append("</div>")
     return "\n".join(out)
+
+
+def forecast_fill(predicted, pct, capacity, title, time_text):
+    """
+    The three-color shading for a show with a frozen forecast. Widths are shares of the room:
+    green  = min(predicted, sold), from the left edge
+    yellow = predicted beyond what has sold (so far, or in the end if over-predicted)
+    blue   = sold beyond what was predicted
+    Returns (html, tooltip text).
+    """
+    top = AD_MINUTES * PIXELS_PER_MINUTE
+    sold = round(pct * capacity / 100.0)
+    predicted = min(int(predicted), capacity)
+    green = min(predicted, sold) * 100.0 / capacity
+    parts = ['<div class="fill hit" style="top: %dpx; left: 0; width: %.1f%%;"></div>' % (top, green)]
+    if predicted > sold:
+        parts.append('<div class="fill over" style="top: %dpx; left: %.1f%%; width: %.1f%%;"></div>'
+                     % (top, green, (predicted - sold) * 100.0 / capacity))
+    elif sold > predicted:
+        parts.append('<div class="fill" style="top: %dpx; left: %.1f%%; width: %.1f%%;"></div>'
+                     % (top, green, (sold - predicted) * 100.0 / capacity))
+    tooltip = "%s, %s: predicted %d, sold %d (of %d seats)" % (title, time_text, predicted, sold, capacity)
+    return "".join(parts), tooltip
 
 
 # Colorblind-friendly (Okabe-Ito) plus a few extras. (background, text color)
@@ -838,7 +873,14 @@ def build_page(now_utc, tz):
     upcoming_table = table(["First show", "Movie"], [[nice_day(day), title] for day, title in upcoming])
 
 
-    timeline = build_timeline(timeline_rows, titles, runtimes, seats, now_local, private)
+    # The forecast is an extra: if anything about it fails, the page falls back to plain blue fills.
+    try:
+        forecasts = model.today_forecasts(DATA_DIR, today)
+        accuracy = build_accuracy(model.accuracy_summary(DATA_DIR, today))
+    except Exception:
+        traceback.print_exc()
+        forecasts, accuracy = {}, "<p>Forecast not available.</p>"
+    timeline = build_timeline(timeline_rows, titles, runtimes, seats, now_local, private, forecasts)
     distribution = build_share_flow(showtimes, movies, today, seats, show_sold=True)
     seat_distribution = build_share_flow(showtimes, movies, today, seats, absolute=True)
 
@@ -868,12 +910,15 @@ th { background: #eee; }
 .show .ads { position: absolute; top: 0; left: 0; right: 0;
              background: repeating-linear-gradient(45deg, #d6d6d6 0 3px, #fff 3px 6px); border-bottom: 1px solid #999; }
 .show .fill { position: absolute; left: 0; bottom: 0; background: #8fa8e0; }
+.show .fill.hit { background: #b5e2a8; }   /* predicted and sold */
+.show .fill.over { background: #f7e78c; }  /* predicted, not sold (yet) */
 .show .label { position: relative; padding: 16px 3px 2px 3px; line-height: 1.25; font-size: 11px; }
 .show .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .show .count { font-size: 14px; font-weight: bold; }
 .show.empty { border: 1px dashed #888; }
 .show.soldout { border: 3px solid #1a2f6b; }
 .show.soldout .fill { background: #5b7bd0; }
+.show.soldout .fill.hit { background: #8fcf7e; }
 .show.soldout .count { color: #1a2f6b; letter-spacing: 1px; }
 .show.done { opacity: 0.45; }
 .show.private { background: #e4e4e4; border: 1px solid #999; }
@@ -904,16 +949,22 @@ th { background: #eee; }
 <div class="legend">
 <span class="swatch" style="background: repeating-linear-gradient(45deg, #d6d6d6 0 3px, #fff 3px 6px);"></span> %d min ads &nbsp;
 <span class="swatch" style="background: linear-gradient(90deg, #8fa8e0 40%%, #fff 40%%);"></span> shaded width = seats sold &nbsp;
+<span class="swatch" style="background: #b5e2a8;"></span> predicted and sold &nbsp;
+<span class="swatch" style="background: #f7e78c;"></span> predicted, not sold (yet) &nbsp;
+<span class="swatch" style="background: #8fa8e0;"></span> sold beyond the prediction (or no prediction) &nbsp;
 <span class="swatch" style="border: 1px dashed #888;"></span> nothing sold &nbsp;
 <span class="swatch" style="border: 3px solid #1a2f6b; background: #5b7bd0;"></span> sold out &nbsp;
 <span class="swatch" style="background: #e4e4e4; border: 1px solid #999;"></span> private, not counted &nbsp;
 <span class="swatch" style="background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.22) 0 3px, #fff 3px 6px);"></span> ~%d min credits<br>
 Box height = ads + runtime. "Out" = credits start, when people leave. Red gap = under 15 minutes to turn the room over.
+Predictions are made once at 6 AM (or when a show is first posted) and never change, so the colors show how they did.
 </div>
 %s
 </div>
 <div class="right">
 <h2>Recorder health</h2>
+%s
+<h2>Forecast accuracy</h2>
 %s
 <h2>Today: about %d tickets sold across all shows</h2>
 %s
@@ -930,12 +981,36 @@ Box height = ads + runtime. "Out" = credits start, when people leave. Red gap = 
 %s
 </body></html>
 """ % (html.escape(nice_day(today)), AD_MINUTES, CREDITS_MINUTES, timeline,
-       "\n".join(health), today_total, today_table, week_table, upcoming_table,
+       "\n".join(health), accuracy, today_total, today_table, week_table, upcoming_table,
        seat_distribution, distribution)
 
     os.makedirs(DOCS_DIR, exist_ok=True)
     with open(os.path.join(DOCS_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
+
+
+def run_forecast(now_utc, tz):
+    """Refit and freeze forecasts on the daily run; freeze newly posted shows on any run (model.py)."""
+    showtimes = [r for r in read_csv(os.path.join(DATA_DIR, "showtimes.csv")) if not r["removed_utc"]]
+    model.daily_step(DATA_DIR, now_utc, tz, find_private_screenings(showtimes, tz))
+
+
+def build_accuracy(summary):
+    """The "Forecast accuracy" section: model vs. a naive weekday + time-band average."""
+    rows, verdicts = [], []
+    for label, shows, per_show, base_show, days, per_day, base_day in summary:
+        if not shows:
+            rows.append([label, "no finished forecasts yet", "", ""])
+            continue
+        rows.append([label, "%d shows, %d days" % (shows, days), "%.1f (baseline %.1f)" % (per_show, base_show),
+                     "%.0f (baseline %.0f)" % (per_day, base_day)])
+        verdicts.append("%s: the model is %s the baseline per show." % (label, "beating" if per_show < base_show else "NOT beating"))
+    out = [table(["Window", "Scored", "Avg miss per show", "Avg miss per day"], rows)]
+    out.append("<p>%s</p>" % html.escape(" ".join(verdicts) if verdicts else "Scores appear the day after the first frozen forecasts."))
+    out.append("<p class='legend'>Miss = predicted minus actual final tickets, ignoring sign. Baseline = that weekday "
+               "and time band's average. The model has only a few months of data, so it can't know about seasons yet; "
+               "holidays and school days off come from data/calendar.csv.</p>")
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------- main
@@ -959,7 +1034,8 @@ def main():
 
     # Movies and weather are extras: if they fail, note it but keep going.
     for name, step in [("movies", lambda: record_new_movies(now_utc)),
-                       ("weather", lambda: record_weather_if_due(now_utc))]:
+                       ("weather", lambda: record_weather_if_due(now_utc)),
+                       ("forecast", lambda: run_forecast(now_utc, tz))]:
         try:
             step()
         except Exception as error:
