@@ -47,6 +47,7 @@ import os
 
 MODEL_VERSION = "pickup-backfit-2"
 FORECAST_HOUR = 6                  # local hour of the daily freeze
+FREEZE_DEADLINE_HOUR = 12          # no first freeze after noon: a late "morning" forecast would flatter the scores
 LEVEL_HALF_LIFE_DAYS = 21          # how fast the overall level follows recent days
 SHRINK = {"slot": 4.0, "group": 8.0, "group_week": 8.0, "film": 8.0, "calendar": 4.0, "month": 30.0}
 FIT_ROUNDS = 12
@@ -377,6 +378,8 @@ def daily_step(data_dir, now_utc, tz, private_keys):
     latest_path = os.path.join(forecast_dir, "latest.json")
     latest = read_json(latest_path) or {}
     if latest.get("day") != today:
+        if now_local.hour >= FREEZE_DEADLINE_HOUR:
+            return   # missed this morning's window (e.g. first deploy, or the recorder was down); wait for tomorrow
         latest = {"day": today, "forecasts": {}}
     frozen = latest["forecasts"]
 
