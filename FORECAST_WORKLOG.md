@@ -49,3 +49,18 @@ The first version of (c) lost to (b) on Fri-Sun day totals (80.0 vs 74.0) becaus
 - **Northern Valley Regional HS calendar**: the district's 2026-27 PDF returns HTTP 403 to every automated fetch, so no NVRHS dates were added. Download it and share the file, and it can be added.
 - **Seat counts**: as specified, tickets use `data/screens.csv` seats (102/53/53/20/21). The ticket study found the API's % is measured against seats for sale (about 100/51/52/18/20), so ticket counts run up to ~11% high in Screen 4. Left as is to match the existing page.
 - **First live day**: after a push, the first forecasts appear on the first run after 6 AM; the accuracy section fills in from the next day on. No past days are backfilled.
+
+## Pushed 2026-11-30 ~8 PM ET
+
+`ticket-forecast` was rebased onto the bot's latest recording and pushed to `main` (07abcda4), with one extra safety rule: the day's first freeze only happens before noon (`FREEZE_DEADLINE_HOUR`), so the first live forecasts are frozen at 6 AM on Dec 1 rather than from evening sales on Nov 30.
+
+## Round 3: other Landmark theaters (branch `other-theaters`, local only)
+
+| What | Where | Undo |
+|---|---|---|
+| Records the other 25 Landmark theaters, films Closter has posted only, one extra API call per run (~0.5-2 s) | `other_theaters.py` (new file) | delete the file |
+| One wrapped step in `main()` ("other theaters"), import line, docstring | `recorder.py` | `git checkout main -- recorder.py` |
+| README rows + "Other Landmark theaters" section | `README.md` | `git checkout main -- README.md` |
+| Local commit | branch `other-theaters` | `git switch main && git branch -D other-theaters` |
+
+Tested on a copy of the data: 2,157 showtimes of 11 Closter films across 23 theaters on the first run, ~257 KB showtimes.csv; full recorder run succeeded with every step. Not pushed: needs your OK (it starts writing a new data folder on every bot run, roughly 2-4 MB a month in git).
