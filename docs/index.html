@@ -24,12 +24,17 @@ th { background: #eee; }
 .show .ads { position: absolute; top: 0; left: 0; right: 0;
              background: repeating-linear-gradient(45deg, #d6d6d6 0 3px, #fff 3px 6px); border-bottom: 1px solid #999; }
 .show .fill { position: absolute; left: 0; bottom: 0; background: #8fa8e0; }
+.show .fill.hit { background: #b5e2a8; }   /* predicted and sold */
+.show .fill.over { background: #f7e78c; }  /* predicted, not sold (yet) */
 .show .label { position: relative; padding: 16px 3px 2px 3px; line-height: 1.25; font-size: 11px; }
 .show .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .show .count { font-size: 14px; font-weight: bold; }
+.show .pred { position: absolute; top: 1px; left: 3px; z-index: 2; font-size: 11px; font-weight: bold;
+              line-height: 12px; padding: 0 3px; background: #f7e78c; border: 1px solid #b8a43a; border-radius: 2px; }
 .show.empty { border: 1px dashed #888; }
 .show.soldout { border: 3px solid #1a2f6b; }
 .show.soldout .fill { background: #5b7bd0; }
+.show.soldout .fill.hit { background: #8fcf7e; }
 .show.soldout .count { color: #1a2f6b; letter-spacing: 1px; }
 .show.done { opacity: 0.45; }
 .show.private { background: #e4e4e4; border: 1px solid #999; }
@@ -60,11 +65,16 @@ th { background: #eee; }
 <div class="legend">
 <span class="swatch" style="background: repeating-linear-gradient(45deg, #d6d6d6 0 3px, #fff 3px 6px);"></span> 10 min ads &nbsp;
 <span class="swatch" style="background: linear-gradient(90deg, #8fa8e0 40%, #fff 40%);"></span> shaded width = seats sold &nbsp;
+<span class="swatch" style="background: #b5e2a8;"></span> predicted and sold &nbsp;
+<span class="swatch" style="background: #f7e78c;"></span> predicted, not sold (yet) &nbsp;
+<span class="swatch" style="background: #8fa8e0;"></span> sold beyond the prediction (or no prediction) &nbsp;
 <span class="swatch" style="border: 1px dashed #888;"></span> nothing sold &nbsp;
 <span class="swatch" style="border: 3px solid #1a2f6b; background: #5b7bd0;"></span> sold out &nbsp;
 <span class="swatch" style="background: #e4e4e4; border: 1px solid #999;"></span> private, not counted &nbsp;
 <span class="swatch" style="background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.22) 0 3px, #fff 3px 6px);"></span> ~8 min credits<br>
 Box height = ads + runtime. "Out" = credits start, when people leave. Red gap = under 15 minutes to turn the room over.
+Predictions are made once at 6 AM (or when a show is first posted) and never change, so the colors show how they did.
+<span class="swatch" style="width: auto; height: auto; padding: 0 3px; background: #f7e78c; border-color: #b8a43a; font-weight: bold; font-size: 11px; line-height: 12px;">9</span> top-left number = predicted tickets.
 </div>
 <div class="timeline" style="height: 934px;">
 <div class="colhead" style="left: calc(44px + (100% - 44px) * 0 / 5); width: calc((100% - 44px) / 5 - 4px);">#1<br><small>102 seats</small></div>
@@ -106,13 +116,25 @@ Box height = ads + runtime. "Out" = credits start, when people leave. Red gap = 
 <div class="show done" style="left: calc(44px + (100% - 44px) * 4 / 5); width: calc((100% - 44px) / 5 - 4px); top: 439px; height: 174px;" title="Focker-In-Law, 5:30 PM, 15% sold"><div class="ads" style="height: 15px;"></div><div class="fill" style="top: 15px; width: 15%;"></div><div class="credits" style="height: 12px;"></div><div class="label"><b>5:30 PM</b><div class="title">Focker-In-Law</div><span class="count">3/21</span><br><small>out ~7:18, ends 7:26</small></div></div>
 <div class="gap" style="left: calc(44px + (100% - 44px) * 4 / 5); width: calc((100% - 44px) / 5 - 4px); top: 613px;">44 min gap</div>
 <div class="show" style="left: calc(44px + (100% - 44px) * 4 / 5); width: calc((100% - 44px) / 5 - 4px); top: 679px; height: 174px;" title="Focker-In-Law, 8:10 PM, 20% sold"><div class="ads" style="height: 15px;"></div><div class="fill" style="top: 15px; width: 20%;"></div><div class="credits" style="height: 12px;"></div><div class="label"><b>8:10 PM</b><div class="title">Focker-In-Law</div><span class="count">4/21</span><br><small>out ~9:58, ends 10:06</small></div></div>
-<div class="nowline" style="top: 664px;"><span>8:00</span></div>
+<div class="nowline" style="top: 686px;"><span>8:15</span></div>
 </div>
 </div>
 <div class="right">
 <h2>Recorder health</h2>
-<p>Page built Mon Nov 30, 08:00 PM EST.</p>
-<p>Last 24 hours: 100 successful runs, 0 failed.</p>
+<p>Page built Mon Nov 30, 08:15 PM EST.</p>
+<p>Last 24 hours: 99 successful runs, 0 failed.</p>
+<h2>Forecast accuracy</h2>
+<table><tr>
+<th>Window</th>
+<th>Scored</th>
+<th>Avg miss per show</th>
+<th>Avg miss per day</th>
+</tr>
+<tr><td>Last 7 days</td><td>no finished forecasts yet</td><td></td><td></td></tr>
+<tr><td>Last 28 days</td><td>no finished forecasts yet</td><td></td><td></td></tr>
+</table>
+<p>Scores appear the day after the first frozen forecasts.</p>
+<p class='legend'>Miss = predicted minus actual final tickets, ignoring sign. Baseline = that weekday and time band's average. The model has only a few months of data, so it can't know about seasons yet; holidays and school days off come from data/calendar.csv.</p>
 <h2>Today: about 33 tickets sold across all shows</h2>
 <table><tr>
 <th>Time</th>
