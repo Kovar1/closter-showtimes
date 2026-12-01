@@ -11,8 +11,9 @@ Each run:
   4. Saves details for any movie it hasn't seen before to data/movies.csv.
   5. Once an hour, appends current weather to data/weather/YYYY-MM.csv.
   6. Appends one row to data/polls/YYYY-MM.csv saying whether this run worked.
-  7. Once a day after 6 AM, refits the ticket forecast and freezes today's forecasts (model.py).
-  8. Rewrites docs/index.html, the viewer page.
+  7. Records sales at the other Landmark theaters, for films Closter is playing (other_theaters.py).
+  8. Once a day after 6 AM, refits the ticket forecast and freezes today's forecasts (model.py).
+  9. Rewrites docs/index.html, the viewer page.
 
 All *_utc columns are UTC. starts_at is the theater's local time (Eastern),
 exactly as Landmark's API gives it.
@@ -31,6 +32,7 @@ import zoneinfo
 import requests
 
 import model
+import other_theaters
 
 THEATER_ID = "G01AA"  # Landmark Closter Plaza
 THEATER_TZ = "America/New_York"
@@ -1045,6 +1047,7 @@ def main():
     # Movies and weather are extras: if they fail, note it but keep going.
     for name, step in [("movies", lambda: record_new_movies(now_utc)),
                        ("weather", lambda: record_weather_if_due(now_utc)),
+                       ("other theaters", lambda: other_theaters.record(now_utc, DATA_DIR)),
                        ("forecast", lambda: run_forecast(now_utc, tz))]:
         try:
             step()

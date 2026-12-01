@@ -31,6 +31,8 @@ The workflow then commits the new data and the rebuilt page back to the repo.
 | `data/forecasts/latest.json` | today's frozen forecasts, read by the viewer page |
 | `data/forecasts/scores.csv` | finished show: predicted vs. actual tickets, and the baseline's miss |
 | `data/model/params.json` | the fitted forecast model, refit every morning |
+| `data/other_theaters/showtimes.csv` | showtime at the other 25 Landmark theaters, for films Closter has posted (percent sold only) |
+| `data/other_theaters/snapshots/YYYY-MM.csv` | change in one of those showtimes' percent sold |
 | `data/calendar.csv` | holiday or school day off (Closter Public Schools 2026-27; sources in its header) |
 
 Times ending in `_utc` are UTC. `starts_at` is the theater's local time, exactly as the API gives it.
@@ -65,6 +67,10 @@ Replaying Oct 15 - Nov 29, 2026 (`python model.py 2026-10-15 2026-11-29`), avera
 | this model | 4.1 | 30 |
 
 What it can't know yet: there are only a few months of data, so it has no idea how December or summer differ from fall. A slowly updating overall level stands in for seasonality until there is a full year (then set `USE_MONTH_EFFECT = True` in `model.py`). The calendar file covers Closter Public Schools only; the Northern Valley Regional HS calendar still needs adding.
+
+## Other Landmark theaters
+
+Since December 2026 each run also records the other 25 Landmark theaters, in one extra API call, but only for films Closter has posted (`other_theaters.py`). None of them is near Closter, so they say nothing about Closter's own crowd. What they add is how each film is selling to Landmark audiences nationwide, a far bigger sample than five screens. That is where the forecast is weakest: it under-sizes big films. Once a few weeks are recorded, a "how is this film doing at other Landmarks yesterday" input can be backtested against the current model, and kept only if it helps. The API keeps no history, so this data only exists from the day recording started.
 
 ## Design choices
 
