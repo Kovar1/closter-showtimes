@@ -1,0 +1,15 @@
+showtime_key,forecast_made_utc,model_version,tickets_sold_at_forecast,predicted_final,baseline_final,seats,slot,group,week_of_run,film_shows_so_far,calendar
+G01AA|1000016814|2026-12-01 13:55|Screen 2,2026-12-01 11:00:33,pickup-backfit-2,0,3,1,53,1|1-3 PM,drama,1,37,school_half_day
+G01AA|312529|2026-12-01 14:00|Screen 1,2026-12-01 11:00:33,pickup-backfit-2,2,3,1,102,1|1-3 PM,family,2,39,school_half_day
+G01AA|204864|2026-12-01 14:10|Screen 4,2026-12-01 11:00:33,pickup-backfit-2,0,3,1,20,1|1-3 PM,family,4,102,school_half_day
+G01AA|1000004528|2026-12-01 14:45|Screen 3,2026-12-01 11:00:33,pickup-backfit-2,5,9,1,53,1|1-3 PM,action,2,52,school_half_day
+G01AA|312529|2026-12-01 15:00|Screen 5,2026-12-01 11:00:33,pickup-backfit-2,0,3,4,21,1|3-5 PM,family,2,39,school_half_day
+G01AA|1000016814|2026-12-01 16:30|Screen 2,2026-12-01 11:00:33,pickup-backfit-2,0,6,4,53,1|3-5 PM,drama,1,37,school_half_day
+G01AA|312529|2026-12-01 16:35|Screen 1,2026-12-01 11:00:33,pickup-backfit-2,0,3,4,102,1|3-5 PM,family,2,39,school_half_day
+G01AA|204864|2026-12-01 16:50|Screen 4,2026-12-01 11:00:33,pickup-backfit-2,0,5,4,20,1|3-5 PM,family,4,102,school_half_day
+G01AA|1000016814|2026-12-01 17:30|Screen 5,2026-12-01 11:00:33,pickup-backfit-2,0,5,3,21,1|5-7 PM,drama,1,37,school_half_day
+G01AA|1000004528|2026-12-01 18:30|Screen 3,2026-12-01 11:00:33,pickup-backfit-2,8,14,3,53,1|5-7 PM,action,2,52,school_half_day
+G01AA|312529|2026-12-01 19:00|Screen 2,2026-12-01 11:00:33,pickup-backfit-2,0,4,7,53,1|7-8:30 PM,family,2,39,school_half_day
+G01AA|1000016814|2026-12-01 19:10|Screen 1,2026-12-01 11:00:33,pickup-backfit-2,9,14,7,102,1|7-8:30 PM,drama,1,37,school_half_day
+G01AA|1000004528|2026-12-01 19:30|Screen 4,2026-12-01 11:00:33,pickup-backfit-2,0,10,7,20,1|7-8:30 PM,action,2,52,school_half_day
+G01AA|1000016814|2026-12-01 20:10|Screen 5,2026-12-01 11:00:33,pickup-backfit-2,0,7,7,21,1|7-8:30 PM,drama,1,37,school_half_day
