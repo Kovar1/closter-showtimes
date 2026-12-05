@@ -55,3 +55,22 @@ G01AA|1000016814|2026-12-04 20:10|Screen 4,2026-12-04 11:00:33,pickup-backfit-2,
 G01AA|312529|2026-12-04 21:35|Screen 2,2026-12-04 11:00:33,pickup-backfit-2,0,3,5,53,4|8:30 PM+,family,2,51,none
 G01AA|1000016814|2026-12-04 21:40|Screen 1,2026-12-04 11:00:33,pickup-backfit-2,0,3,5,102,4|8:30 PM+,drama,2,51,none
 G01AA|1000004528|2026-12-04 21:50|Screen 3,2026-12-04 11:00:33,pickup-backfit-2,5,10,5,53,4|8:30 PM+,action,3,60,none
+G01AA|312529|2026-12-05 11:15|Screen 1,2026-12-05 11:00:30,pickup-backfit-2,19,22,8,102,5|before 1 PM,family,2,55,none
+G01AA|1000055612|2026-12-05 11:45|Screen 5,2026-12-05 11:00:30,pickup-backfit-2,0,1,8,21,5|before 1 PM,action,1,3,none
+G01AA|312529|2026-12-05 12:15|Screen 4,2026-12-05 11:00:30,pickup-backfit-2,2,6,8,20,5|before 1 PM,family,2,55,none
+G01AA|312529|2026-12-05 13:50|Screen 1,2026-12-05 11:00:30,pickup-backfit-2,2,9,15,102,5|1-3 PM,family,2,55,none
+G01AA|1000016814|2026-12-05 14:00|Screen 2,2026-12-05 11:00:30,pickup-backfit-2,2,8,15,53,5|1-3 PM,drama,2,56,none
+G01AA|312529|2026-12-05 14:50|Screen 4,2026-12-05 11:00:30,pickup-backfit-2,0,7,15,20,5|1-3 PM,family,2,55,none
+G01AA|1000016814|2026-12-05 15:00|Screen 5,2026-12-05 11:00:30,pickup-backfit-2,0,8,17,21,5|3-5 PM,drama,2,56,none
+G01AA|1000004528|2026-12-05 15:15|Screen 3,2026-12-05 11:00:30,pickup-backfit-2,20,31,17,53,5|3-5 PM,action,3,64,none
+G01AA|312529|2026-12-05 16:25|Screen 1,2026-12-05 11:00:30,pickup-backfit-2,4,14,17,102,5|3-5 PM,family,2,55,none
+G01AA|1000016814|2026-12-05 16:30|Screen 2,2026-12-05 11:00:30,pickup-backfit-2,2,9,17,53,5|3-5 PM,drama,2,56,none
+G01AA|1000004528|2026-12-05 17:30|Screen 4,2026-12-05 11:00:30,pickup-backfit-2,0,11,16,20,5|5-7 PM,action,3,64,none
+G01AA|1000016814|2026-12-05 17:35|Screen 5,2026-12-05 11:00:30,pickup-backfit-2,0,6,16,21,5|5-7 PM,drama,2,56,none
+G01AA|1000004528|2026-12-05 18:30|Screen 3,2026-12-05 11:00:30,pickup-backfit-2,7,17,16,53,5|5-7 PM,action,3,64,none
+G01AA|312529|2026-12-05 19:00|Screen 2,2026-12-05 11:00:30,pickup-backfit-2,0,20,26,53,5|7-8:30 PM,family,2,55,none
+G01AA|1000016814|2026-12-05 19:10|Screen 1,2026-12-05 11:00:30,pickup-backfit-2,0,17,26,102,5|7-8:30 PM,drama,2,56,none
+G01AA|1000055612|2026-12-05 20:00|Screen 5,2026-12-05 11:00:30,pickup-backfit-2,0,9,21,21,5|7-8:30 PM,action,1,3,none
+G01AA|1000004528|2026-12-05 21:00|Screen 4,2026-12-05 11:00:30,pickup-backfit-2,2,9,7,20,5|8:30 PM+,action,3,64,none
+G01AA|312529|2026-12-05 21:35|Screen 2,2026-12-05 11:00:30,pickup-backfit-2,0,5,7,53,5|8:30 PM+,family,2,55,none
+G01AA|1000016814|2026-12-05 21:40|Screen 1,2026-12-05 11:00:30,pickup-backfit-2,1,5,7,102,5|8:30 PM+,drama,2,56,none
