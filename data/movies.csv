@@ -33,3 +33,4 @@ movie_id,title,runtime_minutes,rating,genres,release_date,studio,first_seen_utc
 1000055612,"Spider-Man: ""Brand New"" Brand New Day",152,PG-13,"Science fiction, Action, Adventure",2026-12-04,Sony Pictures,2026-12-02 23:15:21
 1000013045,The Odyssey,172,R,"Action, Fantasy",2026-07-17,Universal Pictures,2026-12-09 01:30:20
 1000015051,ZERO A.D.: The Birth of Christ,115,PG-13,"Drama, Thriller",2026-12-11,Angel Studios,2026-12-09 01:30:20
+1000004507,The Angry Birds Movie 3,98,PG,"Animation, Family, Comedy, Adventure",2026-12-23,Paramount Pictures,2026-12-09 01:45:27
