@@ -287,3 +287,18 @@ G01AA|269068|2026-12-20 20:00|Screen 3,2026-12-20 11:00:26,pickup-backfit-2,39,5
 G01AA|269068|2026-12-20 20:45|Screen 5,2026-12-20 11:00:26,pickup-backfit-2,10,17,4,21,6|8:30 PM+,action,1,30,none
 G01AA|269068|2026-12-20 11:00|Screen 3,2026-12-20 16:15:22,pickup-backfit-2,31,36,10,53,6|before 1 PM,action,1,30,none
 G01AA|269068|2026-12-20 13:00|Screen 5,2026-12-20 16:15:22,pickup-backfit-2,20,21,17,21,6|1-3 PM,action,1,30,none
+G01AA|324508|2026-12-21 12:15|Screen 2,2026-12-21 11:00:23,pickup-backfit-2,2,6,10,53,0|before 1 PM,action,1,14,none
+G01AA|269068|2026-12-21 12:30|Screen 1,2026-12-21 11:00:23,pickup-backfit-2,5,10,10,102,0|before 1 PM,action,1,40,none
+G01AA|269068|2026-12-21 13:15|Screen 3,2026-12-21 11:00:23,pickup-backfit-2,3,6,2,53,0|1-3 PM,action,1,40,none
+G01AA|324508|2026-12-21 13:20|Screen 4,2026-12-21 11:00:23,pickup-backfit-2,1,3,2,20,0|1-3 PM,action,1,14,none
+G01AA|269068|2026-12-21 14:15|Screen 5,2026-12-21 11:00:23,pickup-backfit-2,2,5,2,21,0|1-3 PM,action,1,40,none
+G01AA|324508|2026-12-21 15:35|Screen 2,2026-12-21 11:00:23,pickup-backfit-2,0,2,1,53,0|3-5 PM,action,1,14,none
+G01AA|269068|2026-12-21 15:45|Screen 1,2026-12-21 11:00:23,pickup-backfit-2,38,41,1,102,0|3-5 PM,action,1,40,none
+G01AA|269068|2026-12-21 16:30|Screen 3,2026-12-21 11:00:23,pickup-backfit-2,13,16,1,53,0|3-5 PM,action,1,40,none
+G01AA|312529|2026-12-21 16:35|Screen 4,2026-12-21 11:00:23,pickup-backfit-2,4,6,1,20,0|3-5 PM,family,4,109,none
+G01AA|269068|2026-12-21 17:30|Screen 5,2026-12-21 11:00:23,pickup-backfit-2,10,13,3,21,0|5-7 PM,action,1,40,none
+G01AA|269068|2026-12-21 19:00|Screen 1,2026-12-21 11:00:23,pickup-backfit-2,49,53,4,102,0|7-8:30 PM,action,1,40,none
+G01AA|1000004528|2026-12-21 19:10|Screen 4,2026-12-21 11:00:23,pickup-backfit-2,0,3,4,20,0|7-8:30 PM,action,4,107,none
+G01AA|324508|2026-12-21 19:15|Screen 2,2026-12-21 11:00:23,pickup-backfit-2,10,13,4,53,0|7-8:30 PM,action,1,14,none
+G01AA|269068|2026-12-21 20:00|Screen 3,2026-12-21 11:00:23,pickup-backfit-2,19,24,4,53,0|7-8:30 PM,action,1,40,none
+G01AA|269068|2026-12-21 20:40|Screen 5,2026-12-21 11:00:23,pickup-backfit-2,4,9,10,21,0|8:30 PM+,action,1,40,none
