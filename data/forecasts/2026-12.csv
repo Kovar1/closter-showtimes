@@ -302,3 +302,17 @@ G01AA|1000004528|2026-12-21 19:10|Screen 4,2026-12-21 11:00:23,pickup-backfit-2,
 G01AA|324508|2026-12-21 19:15|Screen 2,2026-12-21 11:00:23,pickup-backfit-2,10,13,4,53,0|7-8:30 PM,action,1,14,none
 G01AA|269068|2026-12-21 20:00|Screen 3,2026-12-21 11:00:23,pickup-backfit-2,19,24,4,53,0|7-8:30 PM,action,1,40,none
 G01AA|269068|2026-12-21 20:40|Screen 5,2026-12-21 11:00:23,pickup-backfit-2,4,9,10,21,0|8:30 PM+,action,1,40,none
+G01AA|324508|2026-12-22 12:15|Screen 2,2026-12-22 11:00:29,pickup-backfit-2,3,7,10,53,1|before 1 PM,action,1,18,none
+G01AA|269068|2026-12-22 12:30|Screen 1,2026-12-22 11:00:29,pickup-backfit-2,14,19,10,102,1|before 1 PM,action,1,49,none
+G01AA|269068|2026-12-22 13:15|Screen 5,2026-12-22 11:00:29,pickup-backfit-2,4,7,2,21,1|1-3 PM,action,1,49,none
+G01AA|1000004507|2026-12-22 14:20|Screen 3,2026-12-22 11:00:29,pickup-backfit-2,10,12,2,53,1|1-3 PM,family,1,0,none
+G01AA|269068|2026-12-22 14:45|Screen 4,2026-12-22 11:00:29,pickup-backfit-2,2,5,2,20,1|1-3 PM,action,1,49,none
+G01AA|324508|2026-12-22 15:30|Screen 2,2026-12-22 11:00:29,pickup-backfit-2,0,4,4,53,1|3-5 PM,action,1,18,none
+G01AA|269068|2026-12-22 15:45|Screen 1,2026-12-22 11:00:29,pickup-backfit-2,41,46,4,102,1|3-5 PM,action,1,49,none
+G01AA|269068|2026-12-22 16:30|Screen 5,2026-12-22 11:00:29,pickup-backfit-2,9,14,4,21,1|3-5 PM,action,1,49,none
+G01AA|1000004507|2026-12-22 16:45|Screen 3,2026-12-22 11:00:29,pickup-backfit-2,2,7,4,53,1|3-5 PM,family,1,0,none
+G01AA|269068|2026-12-22 18:00|Screen 4,2026-12-22 11:00:29,pickup-backfit-2,12,16,4,20,1|5-7 PM,action,1,49,none
+G01AA|269068|2026-12-22 19:00|Screen 1,2026-12-22 11:00:29,pickup-backfit-2,58,64,7,102,1|7-8:30 PM,action,1,49,none
+G01AA|1000004507|2026-12-22 19:10|Screen 3,2026-12-22 11:00:29,pickup-backfit-2,0,6,7,53,1|7-8:30 PM,family,1,0,none
+G01AA|324508|2026-12-22 19:15|Screen 2,2026-12-22 11:00:29,pickup-backfit-2,17,20,7,53,1|7-8:30 PM,action,1,18,none
+G01AA|269068|2026-12-22 20:00|Screen 5,2026-12-22 11:00:29,pickup-backfit-2,8,14,7,21,1|7-8:30 PM,action,1,49,none
