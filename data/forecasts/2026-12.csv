@@ -316,3 +316,23 @@ G01AA|269068|2026-12-22 19:00|Screen 1,2026-12-22 11:00:29,pickup-backfit-2,58,6
 G01AA|1000004507|2026-12-22 19:10|Screen 3,2026-12-22 11:00:29,pickup-backfit-2,0,6,7,53,1|7-8:30 PM,family,1,0,none
 G01AA|324508|2026-12-22 19:15|Screen 2,2026-12-22 11:00:29,pickup-backfit-2,17,20,7,53,1|7-8:30 PM,action,1,18,none
 G01AA|269068|2026-12-22 20:00|Screen 5,2026-12-22 11:00:29,pickup-backfit-2,8,14,7,21,1|7-8:30 PM,action,1,49,none
+G01AA|269068|2026-12-23 11:15|Screen 4,2026-12-23 11:00:23,pickup-backfit-2,1,4,4,20,2|before 1 PM,action,1,57,school_half_day
+G01AA|1000004507|2026-12-23 11:30|Screen 3,2026-12-23 11:00:23,pickup-backfit-2,4,7,4,53,2|before 1 PM,family,1,3,school_half_day
+G01AA|324508|2026-12-23 12:15|Screen 2,2026-12-23 11:00:23,pickup-backfit-2,4,6,4,53,2|before 1 PM,action,1,21,school_half_day
+G01AA|269068|2026-12-23 12:30|Screen 1,2026-12-23 11:00:23,pickup-backfit-2,32,35,4,102,2|before 1 PM,action,1,57,school_half_day
+G01AA|269068|2026-12-23 13:35|Screen 5,2026-12-23 11:00:23,pickup-backfit-2,14,18,3,21,2|1-3 PM,action,1,57,school_half_day
+G01AA|1000004507|2026-12-23 13:50|Screen 3,2026-12-23 11:00:23,pickup-backfit-2,41,45,3,53,2|1-3 PM,family,1,3,school_half_day
+G01AA|269068|2026-12-23 14:45|Screen 4,2026-12-23 11:00:23,pickup-backfit-2,14,18,3,20,2|1-3 PM,action,1,57,school_half_day
+G01AA|324508|2026-12-23 15:30|Screen 2,2026-12-23 11:00:23,pickup-backfit-2,8,13,5,53,2|3-5 PM,action,1,21,school_half_day
+G01AA|269068|2026-12-23 15:45|Screen 1,2026-12-23 11:00:23,pickup-backfit-2,70,76,5,102,2|3-5 PM,action,1,57,school_half_day
+G01AA|1000004507|2026-12-23 16:10|Screen 3,2026-12-23 11:00:23,pickup-backfit-2,32,38,5,53,2|3-5 PM,family,1,3,school_half_day
+G01AA|269068|2026-12-23 16:45|Screen 5,2026-12-23 11:00:23,pickup-backfit-2,9,16,5,21,2|3-5 PM,action,1,57,school_half_day
+G01AA|269068|2026-12-23 18:00|Screen 4,2026-12-23 11:00:23,pickup-backfit-2,18,20,6,20,2|5-7 PM,action,1,57,school_half_day
+G01AA|1000004507|2026-12-23 18:30|Screen 3,2026-12-23 11:00:23,pickup-backfit-2,12,18,6,53,2|5-7 PM,family,1,3,school_half_day
+G01AA|269068|2026-12-23 19:00|Screen 1,2026-12-23 11:00:23,pickup-backfit-2,58,66,6,102,2|7-8:30 PM,action,1,57,school_half_day
+G01AA|324508|2026-12-23 19:15|Screen 2,2026-12-23 11:00:23,pickup-backfit-2,23,28,6,53,2|7-8:30 PM,action,1,21,school_half_day
+G01AA|269068|2026-12-23 20:00|Screen 5,2026-12-23 11:00:23,pickup-backfit-2,12,20,6,21,2|7-8:30 PM,action,1,57,school_half_day
+G01AA|1000004507|2026-12-23 21:00|Screen 3,2026-12-23 11:00:23,pickup-backfit-2,0,6,11,53,2|8:30 PM+,family,1,3,school_half_day
+G01AA|269068|2026-12-23 21:15|Screen 4,2026-12-23 11:00:23,pickup-backfit-2,9,15,11,20,2|8:30 PM+,action,1,57,school_half_day
+G01AA|269068|2026-12-23 22:15|Screen 1,2026-12-23 11:00:23,pickup-backfit-2,17,23,11,102,2|8:30 PM+,action,1,57,school_half_day
+G01AA|324508|2026-12-23 22:30|Screen 2,2026-12-23 11:00:23,pickup-backfit-2,2,7,11,53,2|8:30 PM+,action,1,21,school_half_day
