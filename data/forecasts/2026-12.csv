@@ -437,3 +437,25 @@ G01AA|1000004507|2026-12-28 21:00|Screen 3,2026-12-28 11:00:20,pickup-backfit-2,
 G01AA|274111|2026-12-28 22:10|Screen 2,2026-12-28 11:00:20,pickup-backfit-2,0,9,15,53,0|8:30 PM+,action,1,18,winter_break
 G01AA|269068|2026-12-28 22:15|Screen 1,2026-12-28 11:00:20,pickup-backfit-2,0,9,15,102,0|8:30 PM+,action,2,98,winter_break
 G01AA|324508|2026-12-28 22:30|Screen 4,2026-12-28 11:00:20,pickup-backfit-2,0,5,15,20,0|8:30 PM+,action,2,39,winter_break
+G01AA|269068|2026-12-29 11:00|Screen 5,2026-12-29 11:00:29,pickup-backfit-2,9,17,14,21,5|before 1 PM,action,2,103,winter_break
+G01AA|274111|2026-12-29 11:15|Screen 2,2026-12-29 11:00:29,pickup-backfit-2,27,35,14,53,5|before 1 PM,action,1,22,winter_break
+G01AA|1000004507|2026-12-29 11:30|Screen 3,2026-12-29 11:00:29,pickup-backfit-2,13,20,14,53,5|before 1 PM,family,2,31,winter_break
+G01AA|269068|2026-12-29 12:30|Screen 1,2026-12-29 11:00:29,pickup-backfit-2,35,43,14,102,5|before 1 PM,action,2,103,winter_break
+G01AA|324508|2026-12-29 12:45|Screen 4,2026-12-29 11:00:29,pickup-backfit-2,7,12,14,20,5|before 1 PM,action,2,42,winter_break
+G01AA|1000004507|2026-12-29 13:45|Screen 3,2026-12-29 11:00:29,pickup-backfit-2,32,43,2,53,5|1-3 PM,family,2,31,winter_break
+G01AA|274111|2026-12-29 14:00|Screen 2,2026-12-29 11:00:29,pickup-backfit-2,31,44,2,53,5|1-3 PM,action,1,22,winter_break
+G01AA|269068|2026-12-29 14:15|Screen 5,2026-12-29 11:00:29,pickup-backfit-2,7,20,2,21,5|1-3 PM,action,2,103,winter_break
+G01AA|269068|2026-12-29 15:45|Screen 1,2026-12-29 11:00:29,pickup-backfit-2,37,54,5,102,5|3-5 PM,action,2,103,winter_break
+G01AA|324508|2026-12-29 16:00|Screen 4,2026-12-29 11:00:29,pickup-backfit-2,13,20,5,20,5|3-5 PM,action,2,42,winter_break
+G01AA|1000004507|2026-12-29 16:10|Screen 3,2026-12-29 11:00:29,pickup-backfit-2,15,31,5,53,5|3-5 PM,family,2,31,winter_break
+G01AA|274111|2026-12-29 16:45|Screen 2,2026-12-29 11:00:29,pickup-backfit-2,13,31,5,53,5|3-5 PM,action,1,22,winter_break
+G01AA|269068|2026-12-29 17:30|Screen 5,2026-12-29 11:00:29,pickup-backfit-2,2,9,5,21,1|5-7 PM,action,2,103,winter_break
+G01AA|1000004507|2026-12-29 18:30|Screen 3,2026-12-29 11:00:29,pickup-backfit-2,3,10,5,53,1|5-7 PM,family,2,31,winter_break
+G01AA|269068|2026-12-29 19:00|Screen 1,2026-12-29 11:00:29,pickup-backfit-2,41,50,9,102,1|7-8:30 PM,action,2,103,winter_break
+G01AA|324508|2026-12-29 19:15|Screen 4,2026-12-29 11:00:29,pickup-backfit-2,9,15,9,20,1|7-8:30 PM,action,2,42,winter_break
+G01AA|274111|2026-12-29 19:30|Screen 2,2026-12-29 11:00:29,pickup-backfit-2,13,23,9,53,1|7-8:30 PM,action,1,22,winter_break
+G01AA|269068|2026-12-29 20:45|Screen 5,2026-12-29 11:00:29,pickup-backfit-2,5,14,11,21,1|8:30 PM+,action,2,103,winter_break
+G01AA|1000004507|2026-12-29 21:00|Screen 3,2026-12-29 11:00:29,pickup-backfit-2,0,9,11,53,1|8:30 PM+,family,2,31,winter_break
+G01AA|274111|2026-12-29 22:10|Screen 2,2026-12-29 11:00:29,pickup-backfit-2,4,14,11,53,1|8:30 PM+,action,1,22,winter_break
+G01AA|269068|2026-12-29 22:15|Screen 1,2026-12-29 11:00:29,pickup-backfit-2,0,10,11,102,1|8:30 PM+,action,2,103,winter_break
+G01AA|324508|2026-12-29 22:30|Screen 4,2026-12-29 11:00:29,pickup-backfit-2,0,6,11,20,1|8:30 PM+,action,2,42,winter_break
